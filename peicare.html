@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grandma's Care Schedule - October 2025</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100%;
+        }
+        
+        html, body {
+            height: 100%;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                margin: 0;
+                border-radius: 0;
+                min-height: 100%;
+            }
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 300;
+        }
+        
+        .header p {
+            margin: 10px 0 0 0;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                padding: 20px 15px;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .header p {
+                font-size: 1rem;
+            }
+        }
+        
+        .month-navigation {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 15px;
+        }
+        
+        .nav-arrow {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .nav-arrow:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+        
+        .nav-arrow:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .current-month {
+            font-size: 1.3rem;
+            font-weight: 500;
+            min-width: 200px;
+        }
+        
+        .save-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+        
+        .save-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-2px);
+        }
+        
+        .save-btn:active {
+            transform: translateY(0);
+            background: rgba(255, 255, 255, 0.4);
+        }
+        
+        @media (max-width: 768px) {
+            .current-month {
+                font-size: 1.1rem;
+                min-width: 150px;
+            }
+            
+            .save-btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+                margin-top: 12px;
+            }
+        }
+        
+        .calendar-container {
+            padding: 30px;
+        }
+        
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .calendar-container {
+                padding: 15px;
+            }
+            
+            .calendar-grid {
+                gap: 8px;
+                margin-top: 15px;
+            }
+        }
+        
+        .day-header {
+            background: #f8f9fa;
+            padding: 15px;
+            text-align: center;
+            font-weight: 600;
+            color: #495057;
+            border-radius: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .day-cell {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            padding: 15px;
+            min-height: 120px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        @media (max-width: 768px) {
+            .day-header {
+                padding: 8px 4px;
+                font-size: 0.8rem;
+                border-radius: 6px;
+            }
+            
+            .day-cell {
+                padding: 8px;
+                min-height: 80px;
+                border-radius: 8px;
+                border-width: 1px;
+            }
+        }
+        
+        .day-cell:hover {
+            border-color: #4facfe;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(79, 172, 254, 0.2);
+        }
+        
+        .day-number {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #495057;
+            margin-bottom: 8px;
+        }
+        
+        .shift {
+            border-radius: 8px;
+            padding: 6px 8px;
+            margin: 4px 0;
+            font-size: 0.8rem;
+            border-left: 4px solid;
+        }
+        
+        @media (max-width: 768px) {
+            .day-number {
+                font-size: 0.9rem;
+                margin-bottom: 4px;
+            }
+            
+            .shift {
+                padding: 4px 6px;
+                margin: 2px 0;
+                font-size: 0.7rem;
+                border-left-width: 3px;
+                border-radius: 4px;
+            }
+        }
+        
+        .shift.nelson {
+            background: #e3f2fd;
+            border-left-color: #2196f3;
+            color: #1565c0;
+        }
+        
+        .shift.vanessa {
+            background: #fef3e2;
+            border-left-color: #f59e0b;
+            color: #92400e;
+        }
+        
+        .shift.mum {
+            background: #f0e6ff;
+            border-left-color: #8b5cf6;
+            color: #5b21b6;
+        }
+        
+        .empty-day {
+            background: #f8f9fa;
+            color: #adb5bd;
+            cursor: default;
+        }
+        
+        .empty-day:hover {
+            border-color: #e9ecef;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 500px;
+            width: 90%;
+        }
+        
+        @media (max-width: 768px) {
+            .modal-content {
+                padding: 25px 20px;
+                border-radius: 15px;
+                width: 95%;
+                max-height: 90%;
+                overflow-y: auto;
+            }
+        }
+        
+        .modal h3 {
+            margin: 0 0 20px 0;
+            color: #495057;
+            font-size: 1.5rem;
+        }
+        
+        .shift-selection {
+            margin: 30px 0;
+        }
+        
+        .shift-option {
+            display: block;
+            width: 100%;
+            padding: 15px 20px;
+            margin: 10px 0;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            text-align: left;
+        }
+        
+        .shift-option:hover {
+            border-color: #4facfe;
+            background: #f8f9ff;
+        }
+        
+        .shift-option.selected {
+            border-color: #4facfe;
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+        
+        .caregiver-selection {
+            display: none;
+            margin: 20px 0;
+        }
+        
+        .caregiver-option {
+            display: block;
+            width: 100%;
+            padding: 15px 20px;
+            margin: 8px 0;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+        
+        .caregiver-option:hover {
+            border-color: #4facfe;
+            background: #f8f9ff;
+        }
+        
+        .caregiver-option.selected {
+            border-color: #4caf50;
+            background: #e8f5e8;
+            color: #2e7d32;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .btn-primary {
+            background: #4facfe;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #2196f3;
+            transform: translateY(-1px);
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+        
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: #495057;
+        }
+        
+        @media (max-width: 768px) {
+            .legend {
+                gap: 15px;
+                margin-bottom: 15px;
+            }
+            
+            .legend-item {
+                font-size: 0.8rem;
+                gap: 6px;
+            }
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 12px;
+            border-radius: 3px;
+        }
+        
+        .legend-morning {
+            background: #ff9800;
+        }
+        
+        .legend-night {
+            background: #9c27b0;
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <header class="header">
+            <h1>👵 Grandma's Care Schedule</h1>
+            <p>Supervision & Assistance Schedule</p>
+            <div class="month-navigation">
+                <button class="nav-arrow" id="prevMonth" onclick="changeMonth(-1)">‹</button>
+                <div class="current-month" id="currentMonth">October 2025</div>
+                <button class="nav-arrow" id="nextMonth" onclick="changeMonth(1)">›</button>
+            </div>
+            <button class="save-btn" onclick="saveAndRefresh()">💾 Save Schedule</button>
+        </header>
+        
+        <div class="calendar-container">
+            <div class="legend">
+                <div class="legend-item">
+                    <span>☀️ Morning (7am onwards)</span>
+                </div>
+                <div class="legend-item">
+                    <span>🌙 Night (10pm-11:45pm)</span>
+                </div>
+            </div>
+            
+            <div class="calendar-grid" id="calendar">
+                <!-- Calendar will be generated by JavaScript -->
+            </div>
+        </div>
+    </main>
+    
+    <!-- Modal for shift assignment -->
+    <div class="modal" id="shiftModal">
+        <div class="modal-content">
+            <h3>Assign Care Shift</h3>
+            <p id="selectedDate"></p>
+            
+            <div class="shift-selection">
+                <h4>Select Shift Time:</h4>
+                <button class="shift-option" data-shift="morning">
+                    ☀️ Morning Shift (7am onwards)
+                </button>
+                <button class="shift-option" data-shift="night">
+                    🌙 Night Shift (10pm-11:45pm)
+                </button>
+            </div>
+            
+            <div class="caregiver-selection" id="caregiverSelection">
+                <h4>Select Caregiver:</h4>
+                <button class="caregiver-option" data-caregiver="Nelson">
+                    👨 Nelson
+                </button>
+                <button class="caregiver-option" data-caregiver="Vanessa">
+                    👩 Vanessa
+                </button>
+                <button class="caregiver-option" data-caregiver="Mum">
+                    👩‍🦳 Mum
+                </button>
+            </div>
+            
+            <div class="modal-buttons">
+                <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="assignShift()" id="assignBtn" style="display: none;">Assign Shift</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedDate = null;
+        let selectedShift = null;
+        let selectedCaregiver = null;
+        let scheduleData = {};
+        let currentMonth = 9; // October (0-based)
+        let currentYear = 2025;
+
+        const monthNames = [
+            'January', 'February', 'March', 'April', 'May', 'June',
+            'July', 'August', 'September', 'October', 'November', 'December'
+        ];
+
+        const monthData = {
+            // Month: [firstDayOfWeek (0=Monday), daysInMonth]
+            9: [2, 31],  // October 2025: starts Wednesday, 31 days
+            10: [5, 30], // November 2025: starts Saturday, 30 days
+            11: [0, 31], // December 2025: starts Monday, 31 days
+            0: [2, 31],  // January 2026: starts Wednesday, 31 days
+            1: [6, 28],  // February 2026: starts Sunday, 28 days
+            2: [6, 31],  // March 2026: starts Sunday, 31 days
+            3: [2, 30],  // April 2026: starts Wednesday, 30 days
+            4: [4, 31],  // May 2026: starts Friday, 31 days
+            5: [0, 30],  // June 2026: starts Monday, 30 days
+            6: [2, 31],  // July 2026: starts Wednesday, 31 days
+            7: [5, 31],  // August 2026: starts Saturday, 31 days
+            8: [1, 30],  // September 2026: starts Tuesday, 30 days
+            9: [3, 31],  // October 2026: starts Thursday, 31 days
+            10: [6, 30], // November 2026: starts Sunday, 30 days
+            11: [1, 31]  // December 2026: starts Tuesday, 31 days
+        };
+
+        function generateCalendar() {
+            const calendar = document.getElementById('calendar');
+            calendar.innerHTML = ''; // Clear existing calendar
+            
+            const daysOfWeek = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+            
+            // Add day headers
+            daysOfWeek.forEach(day => {
+                const dayHeader = document.createElement('div');
+                dayHeader.className = 'day-header';
+                dayHeader.textContent = day;
+                calendar.appendChild(dayHeader);
+            });
+            
+            // Get month data
+            const monthKey = currentMonth;
+            const [firstDay, daysInMonth] = monthData[monthKey] || [0, 30];
+            
+            // Add empty cells for days before the 1st
+            for (let i = 0; i < firstDay; i++) {
+                const emptyCell = document.createElement('div');
+                emptyCell.className = 'day-cell empty-day';
+                calendar.appendChild(emptyCell);
+            }
+            
+            // Add days of the month
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayCell = document.createElement('div');
+                dayCell.className = 'day-cell';
+                dayCell.innerHTML = `<div class="day-number">${day}</div>`;
+                dayCell.onclick = () => openModal(day);
+                dayCell.id = `day-${day}`;
+                calendar.appendChild(dayCell);
+            }
+            
+            // Update all existing shifts for this month
+            for (let day = 1; day <= daysInMonth; day++) {
+                updateDayCell(day);
+            }
+        }
+
+        function changeMonth(direction) {
+            currentMonth += direction;
+            
+            // Handle year transitions
+            if (currentMonth > 11) {
+                currentMonth = 0;
+                currentYear++;
+            } else if (currentMonth < 0) {
+                currentMonth = 11;
+                currentYear--;
+            }
+            
+            // Update display
+            const monthYear = `${monthNames[currentMonth]} ${currentYear}`;
+            document.getElementById('currentMonth').textContent = monthYear;
+            
+            // Update navigation buttons
+            updateNavigationButtons();
+            
+            // Regenerate calendar
+            generateCalendar();
+        }
+
+        function updateNavigationButtons() {
+            const prevBtn = document.getElementById('prevMonth');
+            const nextBtn = document.getElementById('nextMonth');
+            
+            // Disable previous button if at October 2025
+            prevBtn.disabled = (currentMonth === 9 && currentYear === 2025);
+            
+            // Disable next button if at December 2026
+            nextBtn.disabled = (currentMonth === 11 && currentYear === 2026);
+        }
+
+        function openModal(day) {
+            selectedDate = day;
+            const monthYear = `${monthNames[currentMonth]} ${day}, ${currentYear}`;
+            document.getElementById('selectedDate').textContent = monthYear;
+            document.getElementById('shiftModal').style.display = 'block';
+            
+            // Reset selections
+            selectedShift = null;
+            selectedCaregiver = null;
+            document.querySelectorAll('.shift-option').forEach(btn => btn.classList.remove('selected'));
+            document.querySelectorAll('.caregiver-option').forEach(btn => btn.classList.remove('selected'));
+            document.getElementById('caregiverSelection').style.display = 'none';
+            document.getElementById('assignBtn').style.display = 'none';
+        }
+
+        function closeModal() {
+            document.getElementById('shiftModal').style.display = 'none';
+        }
+
+        // Handle shift selection
+        document.querySelectorAll('.shift-option').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.shift-option').forEach(b => b.classList.remove('selected'));
+                this.classList.add('selected');
+                selectedShift = this.dataset.shift;
+                
+                // Show caregiver selection
+                document.getElementById('caregiverSelection').style.display = 'block';
+                
+                // Reset caregiver selection
+                selectedCaregiver = null;
+                document.querySelectorAll('.caregiver-option').forEach(b => b.classList.remove('selected'));
+                document.getElementById('assignBtn').style.display = 'none';
+            });
+        });
+
+        // Handle caregiver selection
+        document.querySelectorAll('.caregiver-option').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.caregiver-option').forEach(b => b.classList.remove('selected'));
+                this.classList.add('selected');
+                selectedCaregiver = this.dataset.caregiver;
+                
+                // Show assign button
+                document.getElementById('assignBtn').style.display = 'block';
+            });
+        });
+
+        function assignShift() {
+            if (!selectedDate || !selectedShift || !selectedCaregiver) return;
+            
+            // Store the assignment with month/year info
+            const key = `${currentYear}-${currentMonth}-${selectedDate}-${selectedShift}`;
+            scheduleData[key] = selectedCaregiver;
+            
+            // Save to localStorage
+            saveScheduleData();
+            
+            // Update the calendar display
+            updateDayCell(selectedDate);
+            
+            // Close modal
+            closeModal();
+        }
+
+        function saveScheduleData() {
+            try {
+                localStorage.setItem('grandmaSchedule', JSON.stringify(scheduleData));
+            } catch (error) {
+                console.error('Failed to save schedule data:', error);
+            }
+        }
+
+        function loadScheduleData() {
+            try {
+                const saved = localStorage.getItem('grandmaSchedule');
+                if (saved) {
+                    scheduleData = JSON.parse(saved);
+                }
+            } catch (error) {
+                console.error('Failed to load schedule data:', error);
+                scheduleData = {};
+            }
+        }
+
+        function updateDayCell(day) {
+            const dayCell = document.getElementById(`day-${day}`);
+            if (!dayCell) return; // Day doesn't exist in current month
+            
+            const dayNumber = dayCell.querySelector('.day-number');
+            
+            // Remove existing shifts
+            const existingShifts = dayCell.querySelectorAll('.shift');
+            existingShifts.forEach(shift => shift.remove());
+            
+            // Add morning shift if exists
+            const morningKey = `${currentYear}-${currentMonth}-${day}-morning`;
+            if (scheduleData[morningKey]) {
+                const morningShift = document.createElement('div');
+                const caregiverClass = scheduleData[morningKey].toLowerCase();
+                morningShift.className = `shift ${caregiverClass}`;
+                morningShift.textContent = `☀️ ${scheduleData[morningKey]}`;
+                dayCell.appendChild(morningShift);
+            }
+            
+            // Add night shift if exists
+            const nightKey = `${currentYear}-${currentMonth}-${day}-night`;
+            if (scheduleData[nightKey]) {
+                const nightShift = document.createElement('div');
+                const caregiverClass = scheduleData[nightKey].toLowerCase();
+                nightShift.className = `shift ${caregiverClass}`;
+                nightShift.textContent = `🌙 ${scheduleData[nightKey]}`;
+                dayCell.appendChild(nightShift);
+            }
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('shiftModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        function saveAndRefresh() {
+            // Force save the current schedule data
+            saveScheduleData();
+            
+            // Show a brief confirmation
+            const saveBtn = document.querySelector('.save-btn');
+            const originalText = saveBtn.textContent;
+            saveBtn.textContent = '✅ Saved!';
+            saveBtn.style.background = 'rgba(76, 175, 80, 0.8)';
+            
+            // Refresh the page after a short delay
+            setTimeout(() => {
+                location.reload();
+            }, 1000);
+        }
+
+        // Initialize calendar
+        loadScheduleData();
+        updateNavigationButtons();
+        generateCalendar();
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99496354c32a6a5d',t:'MTc2MTQ3NTc3Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

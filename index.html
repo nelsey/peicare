@@ -684,26 +684,43 @@
             // Close modal
             closeModal();
         }
-
-        function saveScheduleData() {
-            try {
-                localStorage.setItem('grandmaSchedule', JSON.stringify(scheduleData));
-            } catch (error) {
-                console.error('Failed to save schedule data:', error);
-            }
+        // ===== Cloudflare Worker Integration =====
+        const PROXY_URL = "https://jsonbin.nelson-long9.workers.dev/"; 
+        
+        async function saveScheduleData() {
+          try {
+            // Save to Cloudflare Worker (which talks to JSONBin securely)
+            await fetch(PROXY_URL, {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(scheduleData),
+            });
+        
+            // Local backup
+            localStorage.setItem("grandmaSchedule", JSON.stringify(scheduleData));
+        
+            console.log("✅ Saved to cloud via Cloudflare Worker");
+          } catch (err) {
+            console.error("❌ Failed to save, using localStorage only:", err);
+            localStorage.setItem("grandmaSchedule", JSON.stringify(scheduleData));
+          }
         }
-
-        function loadScheduleData() {
-            try {
-                const saved = localStorage.getItem('grandmaSchedule');
-                if (saved) {
-                    scheduleData = JSON.parse(saved);
-                }
-            } catch (error) {
-                console.error('Failed to load schedule data:', error);
-                scheduleData = {};
-            }
+        
+        async function loadScheduleData() {
+          try {
+            const res = await fetch(PROXY_URL);
+            const json = await res.json();
+        
+            scheduleData = json.record || {};
+            console.log("✅ Loaded from cloud via Cloudflare Worker");
+          } catch (err) {
+            console.warn("⚠️ Couldn’t load from Worker, using local backup:", err);
+            const saved = localStorage.getItem("grandmaSchedule");
+            if (saved) scheduleData = JSON.parse(saved);
+          }
         }
+        // ===== End Cloudflare Worker Integration =====
+
 
         function updateDayCell(day) {
             const dayCell = document.getElementById(`day-${day}`);
@@ -766,3 +783,4 @@
     </script>
 <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99496354c32a6a5d',t:'MTc2MTQ3NTc3Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
+
